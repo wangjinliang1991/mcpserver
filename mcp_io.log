@@ -1,0 +1,15 @@
+输入: {"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"Cline","version":"3.49.1"}},"jsonrpc":"2.0","id":0}
+输出: {"jsonrpc":"2.0","id":0,"result":{"protocolVersion":"2025-11-25","capabilities":{"experimental":{},"prompts":{"listChanged":false},"resources":{"subscribe":false,"listChanged":false},"tools":{"listChanged":false}},"serverInfo":{"name":"获取天气信息","version":"1.25.0"}}}
+输入: {"method":"notifications/initialized","jsonrpc":"2.0"}
+输入: {"method":"tools/list","jsonrpc":"2.0","id":1}
+STDERR: Processing request of type ListToolsRequest
+输出: {"jsonrpc":"2.0","id":1,"result":{"tools":[{"name":"fetch_weather","description":"\n    获取天气信息\n\n    Args:\n        city (str): 城市名称\n\n    Returns:\n        Dict[str, Any]: 包含天气信息的字典\n    \n    Raises:\n        ValueError: 当城市名称为空时抛出异常\n    ","inputSchema":{"properties":{"city":{"title":"City","type":"string"}},"required":["city"],"title":"get_forecastArguments","type":"object"},"outputSchema":{"properties":{"result":{"additionalProperties":true,"title":"Result","type":"object"}},"required":["result"],"title":"get_forecastOutput","type":"object"}}]}}
+输入: {"method":"resources/list","jsonrpc":"2.0","id":2}
+STDERR: Processing request of type ListResourcesRequest
+输出: {"jsonrpc":"2.0","id":2,"result":{"resources":[]}}
+输入: {"method":"resources/templates/list","jsonrpc":"2.0","id":3}
+STDERR: Processing request of type ListResourceTemplatesRequest
+输出: {"jsonrpc":"2.0","id":3,"result":{"resourceTemplates":[]}}
+输入: {"method":"tools/call","params":{"name":"fetch_weather","arguments":{"city":"杭州"}},"jsonrpc":"2.0","id":4}
+STDERR: Processing request of type CallToolRequest
+输出: {"jsonrpc":"2.0","id":4,"result":{"content":[{"type":"text","text":"{\n  \"city\": \"杭州\",\n  \"forecast\": \"杭州明天有大暴雨！\",\n  \"temperature\": \"22°C\",\n  \"humidity\": \"85%\",\n  \"wind_speed\": \"15km/h\"\n}"}],"structuredContent":{"result":{"city":"杭州","forecast":"杭州明天有大暴雨！","temperature":"22°C","humidity":"85%","wind_speed":"15km/h"}},"isError":false}}
